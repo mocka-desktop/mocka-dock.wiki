@@ -3,7 +3,7 @@ This guide covers Mocka Dock 0.0.2, the second alpha. Features still to come are
 ## Adding the dock to a panel
 
 1. Install the dock: `pkg install mocka-dock` on GhostBSD, or build it from source (see the README).
-2. If the panel was running during the install, restart it: `mate-panel --replace &`
+2. If you are upgrading and the dock is already on a panel, restart the panel to load the new version: `mate-panel --replace &`
 3. Right click an empty part of a panel, choose **Add to Panel...**, pick **Mocka Dock**, and click **Add**.
 4. To move the dock, right click an empty part of the dock (or Ctrl + right click a button), choose **Move**, and drag it.
 
@@ -138,16 +138,17 @@ Clicking the button of an app with several windows shows its thumbnails, and cli
 ## Known limitations
 
 - LibreOffice windows cannot be pinned from their right-click menu, because LibreOffice does not name its windows after Writer, Calc and the others on FreeBSD. Drag them from the applications menu instead.
+- Recent files come from the desktop's recent files list, so apps that keep their own history (JetBrains IDEs, VS Code, LibreOffice) show none.
 - The dock runs inside the panel, so if the dock crashes, the panel restarts.
 
 ## Reporting problems
 
 Please open an issue at https://github.com/mocka-desktop/mocka-dock/issues with what you did, what you expected, and what happened.
 
-If an app lands on the wrong button, or cannot be pinned, run this from the source tree while the app is open, click one of its windows, and attach the file it writes in `docs/test-data/`:
+If an app lands on the wrong button, or cannot be pinned, run this while the app is open, click one of its windows, and attach the file it prints:
 
 ```sh
-tools/collect-test-data.sh <name> <expected-desktop-file>
+mocka-dock-collect-test-data <name> <expected-desktop-file>
 ```
 
-For example: `tools/collect-test-data.sh gimp gimp.desktop`
+For example: `mocka-dock-collect-test-data gimp gimp.desktop`
