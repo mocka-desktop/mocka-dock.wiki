@@ -1,4 +1,4 @@
-This guide covers Mocka Dock 0.0.1, the first alpha. Features still to come are listed at the end.
+This guide covers Mocka Dock 0.0.2, the second alpha. Features still to come are listed at the end.
 
 ## Adding the dock to a panel
 
@@ -28,7 +28,7 @@ You can add more than one dock, on the same panel or on different panels. All do
 |---|---|
 | Click an app that is not running | Start it. The button pulses while the app starts. |
 | Click an app with one window | Bring the window forward, or minimize it when it is already in front |
-| Click an app with several windows | Show a list of its windows. Click the button again to close the list. |
+| Click an app with several windows | Show its thumbnails at once, or hide them when they are showing |
 | Middle click, or Shift + click | Open a new window of the app |
 | Right click a button | App menu |
 | Shift + right click a button | Window menu |
@@ -51,6 +51,28 @@ The standard window menu for the app's last used window: minimize, maximize, mov
 ### Dock menu
 
 **About**, and the panel's own items: Move, Lock to Panel, and Remove From Panel.
+
+## Thumbnails
+
+Hovering the button of a running app shows a popup with a thumbnail of each of its windows.
+
+- The popup appears after a short pause (0.4 seconds). While it is showing, moving to another button switches it to that app at once.
+- Move the pointer from the button into the popup to use it. It closes shortly after the pointer leaves both.
+- Clicking a button before the popup appears cancels it.
+- Each thumbnail shows the window's title below it. Long titles are shortened; the full title shows when you hover the thumbnail.
+
+In the popup:
+
+- Click a thumbnail to bring that window forward. Clicking the thumbnail of the window you are using minimizes it.
+- Hover a thumbnail to show its close button, and click it to close that window. The popup closes after the app's last window.
+
+### Window contents
+
+With a compositor running, thumbnails show what is in each window, even when it is covered by other windows, and they update live while the popup is open. Marco's compositor is enough: Control Center, Windows, General, "Enable software compositing window manager".
+
+- A minimized window shows how it looked when it last lost focus, or when the dock minimized it. A window minimized before the panel started shows its icon until it is used again.
+- Without a compositor, every thumbnail shows the window's icon and title instead. Clicking and closing work the same.
+- Nothing is captured while the popup is closed, so the dock stays idle.
 
 ## Pinning
 
@@ -104,11 +126,14 @@ gsettings set org.mocka_desktop.Dock.Instance:/org/mate/panel/objects/object-1/p
 
 ## Not in this release yet
 
-- Window thumbnails when hovering a button. The list of window titles stands in for them.
 - Super + 1 to 0 to start or switch to the first ten apps.
 - Mouse wheel and Ctrl + click to go through an app's windows.
 - Blinking when an app needs attention.
 - The Preferences window, the trash, and translations.
+
+## A question for testers
+
+Clicking the button of an app with several windows shows its thumbnails, and clicking again hides them, even when hovering already showed them. On Windows 11, a click keeps the thumbnails open instead. Which do you prefer? Please tell us in the forum thread or in an issue.
 
 ## Known limitations
 
